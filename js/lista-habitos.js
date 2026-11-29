@@ -1,5 +1,6 @@
 // lista-habitos.js
 // Lista de hábitos de hoje, com caixinhas de marcar. Usada em Meu dia e em Hábitos.
+// Precisa de interface.js carregado antes (usa criarBotaoDaLista).
 // Regras da energia (em dados.js):
 //   Baixa: mostra a versão mínima (se o hábito tiver) e concluir a mínima conta como cumprido.
 //   Média e Alta: mostram o nome completo. Sem registro do dia vale Média.
@@ -15,18 +16,6 @@ function descreverHabitoParaHoje(habito, registro) {
       ? (feito ? 'Concluído na versão mínima' : 'Versão completa: ' + habito.nome)
       : ''
   };
-}
-
-function criarBotaoDaLista(texto, classe, descricaoAcessivel, aoClicar) {
-  const botao = document.createElement('button');
-
-  botao.type = 'button';
-  botao.className = classe;
-  botao.textContent = texto;
-  botao.setAttribute('aria-label', descricaoAcessivel);
-  botao.addEventListener('click', aoClicar);
-
-  return botao;
 }
 
 // Desenha a lista dentro de "lista" (um <ul>). Opções:

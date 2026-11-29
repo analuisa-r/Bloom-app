@@ -110,7 +110,18 @@ fieldset.grupo legend { padding: 0; margin-bottom: var(--espaco-2); font-weight:
   border-radius: 50%;
 }
 
-/* ---------- Chip (categoria, humor, situação) ---------- */
+/* ---------- Escolha única (radio em forma de pílula). O próprio radio mostra o que está marcado ---------- */
+.grupo-escolhas { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+.escolha {
+  display: inline-flex; align-items: center; gap: var(--espaco-2); cursor: pointer;
+  min-height: var(--alvo-minimo); padding: 0 var(--espaco-4); font-weight: 700;
+  background: var(--cor-creme); border: 1.5px solid var(--cor-borda-campo); border-radius: var(--raio-pilula);
+}
+.escolha input { width: 20px; height: 20px; margin: 0; accent-color: var(--cor-vinho); }
+.escolha:has(input:checked) { background: var(--cor-rosa-pastel); border: 2.5px solid var(--cor-vinho); }
+.escolha:focus-within { outline: var(--foco); outline-offset: 3px; }
+
+/* ---------- Chip (categoria, humor, situação) ----------
 .chip {
   display: inline-flex; align-items: center; padding: 0.15rem 0.8rem;
   font-size: var(--texto-pequeno); font-weight: 700; color: var(--cor-texto);

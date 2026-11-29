@@ -3,64 +3,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bloom: hábitos, metas e diário que se adaptam à sua energia do dia.">
   <title>Bloom - Floresça um dia de cada vez</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/cabecalho.css">
+  <link rel="stylesheet" href="css/paginas.css">
+  <link rel="stylesheet" href="css/landing.css">
 </head>
-<body>
-
-  <header class="topo">
-    <span class="logo">Bloom 🌸</span>
-    <nav class="menu">
-      <a href="#recursos">Recursos</a>
-      <a href="#como-funciona">Como funciona</a>
-    </nav>
-  </header>
+<body class="pagina pagina-inicial">
+  <header id="cabecalho" data-pagina="" data-raiz="."></header>
 
   <main>
-    <section class="hero">
-      <p class="hero-etiqueta">Organização pessoal e autocuidado</p>
-      <h1>Floresça um dia de cada vez</h1>
-      <p class="hero-texto">
-        Organize seus hábitos, acompanhe suas metas e registre seus dias
-        com leveza, no seu ritmo.
-      </p>
-      <a class="botao" href="pages/meu-dia.html">Começar agora</a>
+    <section class="secao inicio" aria-labelledby="titulo-inicio">
+      <div>
+        <h1 id="titulo-inicio">Floresça um dia de <em>cada vez.</em></h1>
+        <p class="inicio-texto">Hábitos, metas e diário que se adaptam à sua energia do dia. Sem cadastro: seus dados ficam só neste navegador.</p>
+        <a class="botao" href="pages/meu-dia.html">Começar agora
+          <svg class="icone" aria-hidden="true"><use href="assets/icones.svg#icone-seta-direita"></use></svg></a>
+      </div>
+      <svg class="inicio-arte" viewBox="0 0 300 400" aria-hidden="true">
+        <path d="M14 400V150C14 68 76 8 150 8s136 60 136 142v250z" fill="#FBE3E6" stroke="#EBCFD9" stroke-width="2"/>
+        <svg x="14" y="250" width="90" height="137"><use href="assets/icones.svg#flor-botao"></use></svg>
+        <svg x="186" y="214" width="104" height="159"><use href="assets/icones.svg#flor-abrindo"></use></svg>
+        <svg x="62" y="130" width="176" height="269"><use href="assets/icones.svg#flor-florida"></use></svg>
+        <path d="M30 392h240" stroke="#C8D8C0" stroke-width="10" stroke-linecap="round"/>
+      </svg>
     </section>
 
-    <section class="secao" id="recursos">
-      <h2>Tudo o que você precisa, num só lugar</h2>
-      <div class="cartoes">
-        <article class="cartao">
-          <h3>Hábitos</h3>
-          <p>Crie hábitos, marque o que concluiu no dia e adapte-os à sua energia do dia e acompanhe sua constância.</p>
-        </article>
-        <article class="cartao">
-          <h3>Metas</h3>
-          <p>Defina metas pessoais com prazo e veja seu andamento.</p>
-        </article>
-        <article class="cartao">
-          <h3>Diário</h3>
-          <p>Registre como foi o seu dia e releia suas anotações quando quiser.</p>
-        </article>
+    <section class="secao" aria-labelledby="titulo-ritmo">
+      <h2 id="titulo-ritmo" class="secao-titulo">Seu ritmo, sua energia</h2>
+      <p class="secao-subtitulo">Você diz como está, e o Bloom ajusta o que mostra para o dia.</p>
+      <div class="niveis">
+        <div class="nivel">
+          <svg class="ilustracao" width="64" height="96" aria-hidden="true"><use href="assets/icones.svg#flor-botao"></use></svg>
+          <h3>Baixa</h3>
+          <p>Seus hábitos aparecem na versão mínima, e concluir o mínimo já conta.</p>
+        </div>
+        <div class="nivel">
+          <svg class="ilustracao" width="64" height="96" aria-hidden="true"><use href="assets/icones.svg#flor-abrindo"></use></svg>
+          <h3>Média</h3>
+          <p>Seus hábitos aparecem completos, no ritmo de um dia normal.</p>
+        </div>
+        <div class="nivel">
+          <svg class="ilustracao" width="64" height="96" aria-hidden="true"><use href="assets/icones.svg#flor-florida"></use></svg>
+          <h3>Alta</h3>
+          <p>Seus hábitos aparecem completos, para você avançar mais.</p>
+        </div>
       </div>
     </section>
 
-    <section class="secao secao-sage" id="como-funciona">
-      <h2>Como funciona</h2>
-      <ol class="passos">
-        <li>Diga como quer ser chamada.</li>
-        <li>Cadastre seus hábitos e metas.</li>
-        <li>Marque o que concluiu a cada dia.</li>
-        <li>Acompanhe seu progresso da semana.</li>
-      </ol>
-    </section>
+    <div class="faixa">
+      <section class="secao" aria-labelledby="titulo-passos">
+        <h2 id="titulo-passos" class="secao-titulo">Como funciona</h2>
+        <p class="secao-subtitulo">Quatro passos simples para o seu dia a dia.</p>
+        <ol class="passos">
+          <li class="passo">
+            <span class="passo-icone"><svg class="icone" aria-hidden="true"><use href="assets/icones.svg#icone-meu-dia"></use></svg></span>
+            <h3>1. Registre sua energia</h3>
+            <p>Escolha baixa, média ou alta e veja o dia se ajustar.</p>
+          </li>
+          <li class="passo">
+            <span class="passo-icone"><svg class="icone" aria-hidden="true"><use href="assets/icones.svg#icone-habitos"></use></svg></span>
+            <h3>2. Plante hábitos</h3>
+            <p>Crie hábitos com uma versão mínima para os dias difíceis.</p>
+          </li>
+          <li class="passo">
+            <span class="passo-icone"><svg class="icone" aria-hidden="true"><use href="assets/icones.svg#icone-metas"></use></svg></span>
+            <h3>3. Cultive metas</h3>
+            <p>Defina prazos e acompanhe o andamento de cada meta.</p>
+          </li>
+          <li class="passo">
+            <span class="passo-icone"><svg class="icone" aria-hidden="true"><use href="assets/icones.svg#icone-diario"></use></svg></span>
+            <h3>4. Escreva no diário</h3>
+            <p>Anote o humor do dia e veja a energia daquele dia ao lado.</p>
+          </li>
+        </ol>
+      </section>
+    </div>
   </main>
 
   <footer class="rodape">
-    <p>Bloom · Projeto acadêmico de Análise e Desenvolvimento de Sistemas</p>
+    <p>Bloom · Projeto acadêmico de Análise e Desenvolvimento de Sistemas.</p>
+    <p><a href="pages/resumo.html">Resumo do projeto</a> · <a href="https://github.com/analuisa-r/Bloom-app">Código no GitHub</a></p>
   </footer>
 
+  <script src="js/storage.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/textos.js"></script>
+  <script src="js/svg.js"></script>
+  <script src="js/cabecalho.js"></script>
 </body>
 </html>

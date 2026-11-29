@@ -1,0 +1,50 @@
+/* landing.css
+   Layout da página inicial (index.html). Usa tokens.css, componentes.css e cabecalho.css. */
+
+/* A página inicial não leva as folhagens das páginas internas */
+body.pagina-inicial::before,
+body.pagina-inicial::after { display: none; }
+
+.secao { max-width: var(--largura-conteudo); margin: 0 auto; padding: var(--espaco-8) var(--espaco-4); }
+.secao-titulo { text-align: center; margin-bottom: var(--espaco-2); }
+.secao-subtitulo { max-width: 560px; margin: 0 auto var(--espaco-6); text-align: center; color: var(--cor-texto-suave); }
+
+/* ---------- Início ---------- */
+.inicio { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: var(--espaco-6); padding-top: var(--espaco-6); }
+.inicio h1 em { color: var(--cor-vinho); }
+.inicio-texto { max-width: 480px; margin-bottom: var(--espaco-5); font-size: 1.15rem; color: var(--cor-texto-suave); }
+.inicio-arte { justify-self: center; width: min(340px, 80%); height: auto; }
+
+/* ---------- Seu ritmo, sua energia ---------- */
+.niveis { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--espaco-5); }
+.nivel { padding: 0 var(--espaco-4); text-align: center; border-left: 1px solid var(--cor-borda); }
+.nivel:first-child { border-left: 0; }
+.nivel svg { margin: 0 auto var(--espaco-3); }
+.nivel h3 { margin-bottom: var(--espaco-1); }
+.nivel p { margin: 0; color: var(--cor-texto-suave); }
+
+/* ---------- Como funciona ---------- */
+.faixa { background: rgba(245, 237, 227, 0.85); }
+.passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--espaco-5); margin: 0; padding: 0; list-style: none; }
+.passo-icone {
+  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--espaco-3);
+  color: var(--cor-verde-escuro); background: var(--cor-branco); border: 1.5px solid var(--cor-verde); border-radius: 50%;
+}
+.passo h3 { margin-bottom: var(--espaco-1); }
+.passo p { margin: 0; color: var(--cor-texto-suave); }
+
+/* ---------- Rodapé ---------- */
+.rodape { max-width: var(--largura-conteudo); margin: 0 auto; padding: var(--espaco-5) var(--espaco-4); font-size: var(--texto-pequeno); color: var(--cor-texto-suave); }
+.rodape p { margin: 0 0 var(--espaco-1); }
+
+@media (max-width: 800px) {
+  .inicio { grid-template-columns: 1fr; text-align: left; }
+  .niveis { grid-template-columns: 1fr; }
+  .nivel { padding: var(--espaco-4) 0; border-left: 0; border-top: 1px solid var(--cor-borda); }
+  .nivel:first-child { border-top: 0; }
+  .passos { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .passos { grid-template-columns: 1fr; }
+}

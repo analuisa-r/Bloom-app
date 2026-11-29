@@ -58,9 +58,14 @@ function salvarConcluidosDeHoje(registrosDeHoje) {
 
 // ---------- Energia ----------
 
-function lerEnergiaDeHoje() {
+// Energia registrada em uma data (AAAA-MM-DD), ou null se não houve registro.
+function lerEnergiaDaData(data) {
   const energias = armazenamento.ler('energias', {});
-  return energias[dataDeHoje()] || null;
+  return energias[data] || null;
+}
+
+function lerEnergiaDeHoje() {
+  return lerEnergiaDaData(dataDeHoje());
 }
 
 function salvarEnergiaDeHoje(nivel) {

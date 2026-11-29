@@ -1,14 +1,21 @@
 // diario.js
-// Tela do diário: desenha a página e reage aos cliques.
-// Regras e dados ficam em dados.js; funções de tela em interface.js.
+// Tela do diário: registros com data, humor e anotações, e a energia daquele dia ao lado.
+// Regras e dados em dados.js; funções de tela em interface.js.
 
-// Id da entrada que está sendo editada (null = criando uma nova).
+// Id do registro que está sendo editado (null = criando um novo).
 let idEmEdicao = null;
 
 function lerHumorEscolhido() {
   const escolhido = document.querySelector('input[name="humor"]:checked');
 
   return escolhido ? escolhido.value : '';
+}
+
+// "Energia: Baixa" ou "Energia não registrada" para uma data.
+function descreverEnergiaDaData(data) {
+  const nivel = lerEnergiaDaData(data);
+
+  return nivel ? 'Energia: ' + TEXTOS.energia[nivel].nome : 'Energia não registrada';
 }
 
 // ---------- Formulário (criar e editar) ----------
@@ -18,7 +25,7 @@ function desenharOpcoesDeHumor() {
 
   HUMORES.forEach(function (humor) {
     const rotulo = document.createElement('label');
-    rotulo.className = 'humor';
+    rotulo.className = 'escolha';
 
     const opcao = document.createElement('input');
     opcao.type = 'radio';
@@ -30,16 +37,25 @@ function desenharOpcoesDeHumor() {
   });
 }
 
+function desenharEnergiaDoFormulario() {
+  const data = elemento('campo-data').value;
+
+  elemento('energia-do-dia').textContent = data === ''
+    ? ''
+    : descreverEnergiaDaData(data) + ' nesse dia';
+}
+
 function prepararFormularioParaCriar() {
   idEmEdicao = null;
 
   elemento('form-diario').reset();
   elemento('campo-data').max = dataDeHoje();
   elemento('campo-data').value = dataDeHoje();
-  elemento('rotulo-form').textContent = 'Novo registro';
   elemento('titulo-form').textContent = 'Como foi o seu dia?';
   elemento('botao-salvar').textContent = 'Salvar registro';
   elemento('botao-cancelar').hidden = true;
+
+  desenharEnergiaDoFormulario();
 }
 
 function prepararFormularioParaEditar(entrada) {
@@ -52,38 +68,59 @@ function prepararFormularioParaEditar(entrada) {
     opcao.checked = opcao.value === entrada.humor;
   });
 
-  elemento('rotulo-form').textContent = 'Editando';
   elemento('titulo-form').textContent = 'Ajustar registro';
   elemento('botao-salvar').textContent = 'Salvar alterações';
   elemento('botao-cancelar').hidden = false;
 
+  desenharEnergiaDoFormulario();
   elemento('campo-texto').focus();
 }
 
 // ---------- Desenho da tela ----------
 
+function excluirComConfirmacao(entrada) {
+  if (!confirm('Excluir o registro de ' + formatarDataLonga(entrada.data) + '?')) {
+    return;
+  }
+
+  excluirEntradaDeDiario(entrada.id);
+
+  if (idEmEdicao === entrada.id) {
+    prepararFormularioParaCriar();
+  }
+
+  mostrarMensagem('Registro excluído.', 'sucesso');
+  desenharLista();
+}
+
+function criarChip(texto, classe) {
+  const chip = document.createElement('span');
+
+  chip.className = classe;
+  chip.textContent = texto;
+
+  return chip;
+}
+
 function desenharLista() {
   const entradas = listarDiarioOrdenado();
   const lista = elemento('lista-diario');
 
-  lista.innerHTML = '';
+  lista.replaceChildren();
 
   entradas.forEach(function (entrada) {
     const item = document.createElement('li');
     item.className = 'entrada';
 
-    const topo = document.createElement('div');
-    topo.className = 'entrada-topo';
-
-    const data = document.createElement('strong');
-    data.className = 'entrada-data';
+    const data = document.createElement('h3');
     data.textContent = formatarDataLonga(entrada.data);
 
-    const humor = document.createElement('small');
-    humor.className = 'entrada-humor';
-    humor.textContent = entrada.humor;
-
-    topo.append(data, humor);
+    const chips = document.createElement('div');
+    chips.className = 'entrada-chips';
+    chips.append(
+      criarChip('Humor: ' + entrada.humor, 'chip chip-rosa'),
+      criarChip(descreverEnergiaDaData(entrada.data), 'chip')
+    );
 
     const texto = document.createElement('p');
     texto.className = 'entrada-texto';
@@ -91,36 +128,16 @@ function desenharLista() {
 
     const acoes = document.createElement('div');
     acoes.className = 'entrada-acoes';
+    acoes.append(
+      criarBotaoDaLista('Editar', 'botao botao-secundario botao-pequeno',
+        'Editar o registro de ' + formatarDataLonga(entrada.data),
+        function () { prepararFormularioParaEditar(entrada); }),
+      criarBotaoDaLista('Excluir', 'botao botao-perigo botao-pequeno',
+        'Excluir o registro de ' + formatarDataLonga(entrada.data),
+        function () { excluirComConfirmacao(entrada); })
+    );
 
-    const botaoEditar = document.createElement('button');
-    botaoEditar.type = 'button';
-    botaoEditar.textContent = 'Editar';
-    botaoEditar.className = 'botao-pequeno';
-
-    botaoEditar.addEventListener('click', function () {
-      prepararFormularioParaEditar(entrada);
-    });
-
-    const botaoExcluir = document.createElement('button');
-    botaoExcluir.type = 'button';
-    botaoExcluir.textContent = 'Excluir';
-    botaoExcluir.className = 'botao-pequeno botao-perigo';
-
-    botaoExcluir.addEventListener('click', function () {
-      if (confirm('Excluir o registro de ' + formatarDataLonga(entrada.data) + '?')) {
-        excluirEntradaDeDiario(entrada.id);
-
-        if (idEmEdicao === entrada.id) {
-          prepararFormularioParaCriar();
-        }
-
-        mostrarMensagem('Registro excluído.', 'sucesso');
-        desenharLista();
-      }
-    });
-
-    acoes.append(botaoEditar, botaoExcluir);
-    item.append(topo, texto, acoes);
+    item.append(data, chips, texto, acoes);
     lista.appendChild(item);
   });
 
@@ -152,8 +169,13 @@ elemento('form-diario').addEventListener('submit', function (evento) {
   desenharLista();
 });
 
-elemento('botao-cancelar').addEventListener('click', function () {
-  prepararFormularioParaCriar();
+elemento('botao-cancelar').addEventListener('click', prepararFormularioParaCriar);
+elemento('campo-data').addEventListener('change', desenharEnergiaDoFormulario);
+
+// Se a energia de hoje mudar (pílula do cabeçalho), os registros de hoje se atualizam.
+document.addEventListener('energia-alterada', function () {
+  desenharEnergiaDoFormulario();
+  desenharLista();
 });
 
 desenharOpcoesDeHumor();

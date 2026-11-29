@@ -27,3 +27,16 @@ function formatarDataLonga(dataAAAAMMDD) {
     year: 'numeric'
   });
 }
+
+// Botão de ação (Editar, Excluir) usado nas listas. "descricaoAcessivel" é o que o leitor de tela fala.
+function criarBotaoDaLista(texto, classe, descricaoAcessivel, aoClicar) {
+  const botao = document.createElement('button');
+
+  botao.type = 'button';
+  botao.className = classe;
+  botao.textContent = texto;
+  botao.setAttribute('aria-label', descricaoAcessivel);
+  botao.addEventListener('click', aoClicar);
+
+  return botao;
+}
