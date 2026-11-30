@@ -48,8 +48,10 @@ function migrarArmazenamento() {
     });
   });
 
-  armazenamento.salvar('registros', registros);
-  armazenamento.salvar('versao', VERSAO_DO_ARMAZENAMENTO);
+ 
+  if (armazenamento.salvar('registros', registros)) {
+    armazenamento.salvar('versao', VERSAO_DO_ARMAZENAMENTO);
+  }
 }
 
 migrarArmazenamento();

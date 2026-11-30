@@ -31,8 +31,7 @@ function salvarNome(nome) {
     return false;
   }
 
-  armazenamento.salvar('nome', nomeValido);
-  return true;
+  return armazenamento.salvar('nome', nomeValido);
 }
 
 // ---------- Hábitos e registros ----------
@@ -75,9 +74,7 @@ function salvarEnergiaDeHoje(nivel) {
 
   const energias = armazenamento.ler('energias', {});
   energias[dataDeHoje()] = nivel;
-  armazenamento.salvar('energias', energias);
-
-  return true;
+ return armazenamento.salvar('energias', energias);
 }
 
 function energiaConsiderada() {
@@ -126,9 +123,11 @@ function criarHabito(nome, categoria, versaoMinima) {
     versaoMinima: versaoMinima.trim()
   });
 
-  armazenamento.salvar('habitos', habitos);
+  if (!armazenamento.salvar('habitos', habitos)) {
+  return 'Não foi possível salvar o hábito. Tente novamente.';
+}
 
-  return '';
+return '';
 }
 
 // Devolve '' se editou, ou a mensagem do problema.
@@ -155,9 +154,11 @@ function editarHabito(id, novoNome, novaCategoria, novaVersaoMinima) {
     versaoMinima: novaVersaoMinima.trim()
   };
 
-  armazenamento.salvar('habitos', habitos);
+ if (!armazenamento.salvar('habitos', habitos)) {
+  return 'Não foi possível salvar o hábito. Tente novamente.';
+}
 
-  return '';
+return '';
 }
 
 function excluirHabito(id) {
@@ -326,9 +327,11 @@ function criarMeta(titulo, descricao, dataAlvo, andamento = 0) {
     concluida: false
   });
 
-  armazenamento.salvar('metas', metas);
+ if (!armazenamento.salvar('metas', metas)) {
+  return 'Não foi possível salvar a meta. Tente novamente.';
+}
 
-  return '';
+return '';
 }
 
 // Devolve '' se editou, ou a mensagem do problema.
@@ -475,9 +478,11 @@ function criarEntradaDeDiario(data, humor, texto) {
     criadoEm: Date.now()
   });
 
-  armazenamento.salvar('diario', entradas);
+ if (!armazenamento.salvar('diario', entradas)) {
+  return 'Não foi possível salvar o registro. Tente novamente.';
+}
 
-  return '';
+return '';
 }
 
 // Devolve '' se editou, ou a mensagem do problema.
