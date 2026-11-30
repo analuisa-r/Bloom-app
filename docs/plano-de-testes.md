@@ -1,30 +1,176 @@
+
 # Plano de Testes — Bloom
 
+Versão: 2.2
+Projeto: Bloom — Floresça no seu ritmo
+Disciplinas: Engenharia de Requisitos e Testes de Software e Coding
+Referência metodológica: conteúdos das aulas 4 e 5, fundamentados no ISTQB CTFL.
+
 ## 1. Objetivo
-Verificar se as funcionalidades implementadas do Bloom cumprem os requisitos de `requisitos.md` (v2.1)
-e identificar defeitos antes da entrega.
+
+Verificar a conformidade da aplicação com os requisitos funcionais,
+requisitos não funcionais e regras de negócio documentados.
+
+Identificar defeitos, avaliar a qualidade do software e registrar
+os resultados reais da execução dos testes.
 
 ## 2. Escopo
-**Testado:** RF01 a RF14, RNF01, RNF03, RNF09 e RN01 a RN17.
-**Fora do escopo desta rodada:** RF15 a RF17 (planejados), desempenho (RNF02) e navegadores diferentes do Chrome.
 
-## 3. Estratégia e técnicas
-- **Partição em classes de equivalência:** entradas válidas e inválidas de nome, categoria, humor e energia.
-- **Análise de valor limite:** tamanho mínimo de nomes (1 e 2 caracteres), data-alvo da meta (ontem, hoje, amanhã), estágios do jardim (0, 1, 33, 34, 66, 67, 99 e 100%) e horários da saudação (11h, 12h, 17h e 18h).
-- **Tabela de decisão:** exibição da versão mínima (energia × existência da versão mínima).
-- **Teste exploratório e de usabilidade:** roteiro com pessoas reais (seção 8).
-- **Testes por console:** algumas regras de data e horário são verificadas chamando a função no console do navegador (F12 > Console), pois não dependem da tela.
+Funcionalidades contempladas:
 
-## 4. Ambiente
-Google Chrome atualizado, no computador (Windows) e no modo de celular das Ferramentas do Desenvolvedor.
-Aplicação publicada: https://analuisa-r.github.io/Bloom-app/ e também no Live Server local.
+- Identificação da usuária e saudação.
+- Registro de energia diária.
+- Cadastro, edição e exclusão de hábitos.
+- Conclusão e constância dos hábitos.
+- Adaptação à energia.
+- Jardim virtual.
+- Gerenciamento de metas.
+- Diário pessoal.
+- Navegação entre páginas.
+- Persistência dos dados.
+- Responsividade.
+- Acessibilidade.
+- Desempenho.
+- Confiabilidade do armazenamento.
+
+Fora do escopo:
+
+- RF15, RF16 e RF17, ainda planejados.
+- Autenticação de usuários.
+- Sincronização entre dispositivos.
+- Banco de dados externo.
+
+## 3. Estratégia e técnicas de teste
+
+### 3.1 Testes funcionais
+
+Verificam o que o sistema faz, considerando as funcionalidades
+e regras de negócio especificadas.
+
+Exemplo: cadastrar um hábito com dados válidos.
+
+### 3.2 Testes não funcionais
+
+Verificam os atributos de qualidade da aplicação.
+
+Exemplos: desempenho, responsividade, acessibilidade,
+persistência e confiabilidade.
+
+### 3.3 Black-Box (Caixa Preta)
+
+Avaliação do comportamento do sistema por meio das entradas
+e saídas, sem considerar sua implementação interna.
+
+Aplicação no Bloom: validação dos formulários de hábitos,
+metas e diário pela interface.
+
+### 3.4 White-Box (Caixa Branca)
+
+Avaliação baseada na estrutura interna do código, considerando
+instruções, condições e ramificações.
+
+Aplicação no Bloom: testes dos caminhos condicionais das funções
+de validação, adaptação à energia e armazenamento.
+
+### 3.5 Grey-Box (Caixa Cinza)
+
+Avaliação realizada com conhecimento parcial da estrutura interna.
+
+Aplicação no Bloom: executar operações pela interface e verificar
+os dados armazenados no localStorage.
+
+### 3.6 Partição de Equivalência (EP)
+
+Divisão das entradas em classes válidas e inválidas,
+selecionando representantes de cada classe.
+
+### 3.7 Análise de Valor Limite (BVA)
+
+Seleção de valores próximos às fronteiras das partições.
+
+Será utilizada a abordagem de dois valores, considerando
+o limite e o valor imediatamente adjacente.
+
+### 3.8 Tabela de decisão
+
+Avaliação de combinações de condições e ações.
+
+Aplicação: nível de energia e existência de versão mínima.
+
+### 3.9 Testes de confirmação e regressão
+
+Os testes de confirmação verificam se um defeito foi corrigido.
+
+Os testes de regressão verificam se uma alteração introduziu
+problemas em funcionalidades anteriormente existentes.
+
+### 3.10 Priorização baseada em risco
+
+Considerando que testes exaustivos são inviáveis, serão
+priorizados os cenários relacionados à perda de dados,
+validação de entradas e regras centrais do Bloom.
+
+## 4. Ambiente de teste
+
+- Sistema operacional: Windows.
+- Navegador: Google Chrome.
+- Ambiente local: VS Code com Live Server.
+- Ambiente de produção: GitHub Pages.
+- Armazenamento: localStorage.
+- Ferramentas: Chrome DevTools e console JavaScript.
+
+URL de produção:
+https://analuisa-r.github.io/Bloom-app/
+
+A versão do navegador, o commit testado e a data de execução
+deverão ser registrados em cada rodada.
 
 ## 5. Preparação
-Antes de cada rodada: abrir o site, apertar F12 > Aplicativo > Armazenamento local, limpar os dados e recarregar com Ctrl + F5.
 
-## 6. Critérios
-- **Entrada:** versão publicada, requisitos v2.1 e dados limpos.
-- **Saída:** todos os casos executados; defeitos de prioridade alta corrigidos e retestados.
+1. Identificar a versão da aplicação que será testada.
+2. Abrir a aplicação no ambiente selecionado.
+3. Utilizar dados fictícios.
+4. Preparar as pré-condições de cada caso de teste.
+5. Executar os passos na ordem especificada.
+6. Comparar o resultado obtido com o resultado esperado.
+7. Registrar o status e as evidências.
+8. Registrar os defeitos encontrados.
+
+Os testes devem ser independentes sempre que possível.
+
+A limpeza do armazenamento deverá ocorrer somente quando
+exigida pelas pré-condições, utilizando um ambiente de teste
+sem dados pessoais importantes.
+
+## 6. Critérios de entrada e saída
+
+### Critérios de entrada
+
+- Requisitos documentados e atualizados.
+- Aplicação disponível para execução.
+- Ambiente de teste preparado.
+- Casos de teste definidos.
+
+### Critérios de saída
+
+- Casos prioritários executados.
+- Resultados reais registrados.
+- Defeitos críticos corrigidos e submetidos a reteste.
+- Pendências e limitações documentadas.
+
+### Status dos casos de teste
+
+- Draft: caso elaborado, ainda não executado.
+- Pass: resultado obtido corresponde ao esperado.
+- Fail: resultado obtido diverge do esperado.
+- Blocked: execução impedida por uma dependência ou problema.
+
+### Classificação dos defeitos
+
+- Crítico: impede o funcionamento essencial ou causa perda de dados.
+- Alto: compromete uma funcionalidade importante.
+- Médio: compromete parcialmente uma funcionalidade.
+- Baixo: problema visual ou de baixo impacto.
 
 ## 7. Casos de teste
 Legenda de status: **P** = passou, **F** = falhou. Preencher "Obtido", "Status" e a data de execução.
@@ -77,14 +223,17 @@ Legenda de status: **P** = passou, **F** = falhou. Preencher "Obtido", "Status" 
 | CT31 | RN05 | Sem registro | Sim | Comporta-se como Média | | |
 | CT32 | RN04 | Baixa | Sim | Concluir na energia baixa e mudar para Alta: o hábito continua com a versão mínima e "Concluído na versão mínima" | | |
 
+
 ### 7.5 Jardim (Meu dia)
+
 | ID | Req. | Técnica | Passos | Resultado esperado | Obtido | Status |
-|----|------|---------|--------|--------------------|--------|--------|
-| CT33 | RF12, RN13 | Valor limite | No console: `estagioDoJardim(p)` para p = 0, 1, 33, 34, 66, 67, 99, 100 | 0, 1, 1, 2, 2, 3, 3, 4 | | |
-| CT34 | RF12 | Classe válida | Com 3 hábitos, concluir 1 | 33%; 1 planta florida | | |
-| CT35 | RF12 | Classe válida | Concluir o 2º hábito | 67%; 3 plantas floridas | | |
-| CT36 | RF12 | Valor limite | Concluir o 3º hábito | 100%; 4 plantas floridas | | |
-| CT37 | RF12 | Classe inválida | Sem nenhum hábito cadastrado | 0%; texto "Você ainda não tem hábitos..." | | |
+|---|---|---|---|---|---|---|
+| CT33 | RF12, RN13 | BVA | Cadastrar 12 hábitos e acessar Meu dia | Exibir 12 plantas | | Draft |
+| CT34 | RF12, RF18, RN19 | EP | Com 3 hábitos pendentes, concluir 1 | 33%; 1 flor e 2 brotos | | Draft |
+| CT35 | RF12, RF18, RN19 | EP | Com 3 hábitos pendentes, concluir 2 | 67%; 2 flores e 1 broto | | Draft |
+| CT36 | RF12, RF18, RN19 | EP | Com 3 hábitos pendentes, concluir os 3 | 100%; 3 flores | | Draft |
+| CT37 | RF12, RN19 | EP | Acessar Meu dia sem hábitos cadastrados | Progresso de 0% e estado vazio | | Draft |
+| CT71 | RF12, RN13 | BVA | Cadastrar 13 hábitos e acessar Meu dia | Exibir 12 plantas e indicador +1 | | Draft |
 
 ### 7.6 Metas
 | ID | Req. | Técnica | Passos | Resultado esperado | Obtido | Status |
@@ -168,3 +317,89 @@ Pedir a 3 pessoas que, sem ajuda, executem: (1) informar o nome, (2) registrar a
 ## 11. Execução
 Registrar a data de cada rodada e quem executou.
 - Rodada 1: ____ / ____ / 2026 — Ana Luísa
+
+## 12. Modelagem da massa de dados
+
+### 12.1 Partição de Equivalência (EP)
+
+| ID | Campo | Partição | Representante | Resultado esperado |
+|---|---|---|---|---|
+| EP01 | Nome da usuária | Válida: 2 ou mais caracteres | Ana | Aceitar |
+| EP02 | Nome da usuária | Inválida: menos de 2 caracteres | A | Rejeitar |
+| EP03 | Nome do hábito | Válida: 2 ou mais caracteres | Estudar | Aceitar |
+| EP04 | Nome do hábito | Inválida: menos de 2 caracteres | E | Rejeitar |
+| EP05 | Categoria | Válida | Estudos | Aceitar |
+| EP06 | Categoria | Inválida | Esportes | Rejeitar |
+| EP07 | Energia | Válida | Baixa | Aceitar |
+| EP08 | Energia | Inválida | Muito alta | Rejeitar |
+| EP09 | Título da meta | Válida | Ler um livro | Aceitar |
+| EP10 | Título da meta | Inválida | L | Rejeitar |
+| EP11 | Andamento da meta | Válida | 50% | Aceitar |
+| EP12 | Andamento da meta | Inválida | 35% | Rejeitar |
+| EP13 | Humor do diário | Válida | Leve | Aceitar |
+| EP14 | Humor do diário | Inválida | Valor desconhecido | Rejeitar |
+| EP15 | Texto do diário | Válida: texto não vazio | Dia produtivo | Aceitar |
+| EP16 | Texto do diário | Inválida: vazio após trim | Espaços | Rejeitar |
+
+Os valores inválidos indisponíveis nos formulários poderão
+ser testados diretamente nas funções de validação.
+
+### 12.2 Análise de Valor Limite (BVA de dois valores)
+
+| ID | Campo | Valor de teste | Resultado esperado |
+|---|---|---|---|
+| BVA01 | Nome da usuária | 1 caractere | Rejeitar |
+| BVA02 | Nome da usuária | 2 caracteres | Aceitar |
+| BVA03 | Nome do hábito | 1 caractere | Rejeitar |
+| BVA04 | Nome do hábito | 2 caracteres | Aceitar |
+| BVA05 | Título da meta | 1 caractere | Rejeitar |
+| BVA06 | Título da meta | 2 caracteres | Aceitar |
+| BVA07 | Data de nova meta | Ontem | Rejeitar |
+| BVA08 | Data de nova meta | Hoje | Aceitar |
+| BVA09 | Data do diário | Hoje | Aceitar |
+| BVA10 | Data do diário | Amanhã | Rejeitar |
+| BVA11 | Jardim | 12 hábitos | Exibir 12 plantas |
+| BVA12 | Jardim | 13 hábitos | Exibir 12 plantas e +1 |
+| BVA13 | Saudação | 11h59 | Bom dia |
+| BVA14 | Saudação | 12h00 | Boa tarde |
+| BVA15 | Saudação | 17h59 | Boa tarde |
+| BVA16 | Saudação | 18h00 | Boa noite |
+
+### 12.3 Tabela de decisão — Adaptação à energia
+
+| Condição ou ação | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 |
+|---|---|---|---|---|---|---|---|---|
+| Energia | Baixa | Baixa | Média | Média | Alta | Alta | Sem registro | Sem registro |
+| Possui versão mínima? | Sim | Não | Sim | Não | Sim | Não | Sim | Não |
+| Exibir versão mínima como principal | X | - | - | - | - | - | - | - |
+| Exibir versão completa como principal | - | X | X | X | X | X | X | X |
+
+A tabela considera hábitos ainda não concluídos.
+
+Na ausência de registro de energia, o sistema considera
+energia média, conforme RN05.
+
+A versão utilizada na conclusão deve ser preservada,
+conforme RN04.
+
+## 13. Rastreabilidade complementar
+
+| Requisito | Caso de teste | Defeito relacionado |
+|---|---|---|
+| RF01, RN07 | CT01, CT02, CT03 | — |
+| RF02, RN01 | CT10, CT11, CT12 | — |
+| RNF03, RN11 | CT26 | — |
+| RF07, RN03 | CT27, CT72 | — |
+| RF12, RN13 | CT33 a CT37, CT71 | BUG-002 |
+| RF18, RN19 | CT34 a CT37 | — |
+| RF09, RN08, RN18 | CT38 | — |
+| RF11, RN10, RN16 | CT52 | — |
+| RNF01, UI06 | CT68 | — |
+| RNF11 | CT73 | BUG-001 |
+
+Os casos detalhados estão disponíveis em casos-de-teste.md.
+
+Os defeitos estão documentados em registro-de-defeitos.md.
+
+Os resultados de execução deverão ser atualizados
+na tabela geral e nos casos detalhados correspondentes.
