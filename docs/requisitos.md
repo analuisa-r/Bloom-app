@@ -45,6 +45,7 @@ Mulheres jovens, especialmente estudantes e profissionais que possuem uma rotina
 Legenda:
 - I: Implementado.
 - P: Planejado.
+- F: Fora do escopo desta entrega.
 
 O status de implementação não representa aprovação nos testes.
 
@@ -64,9 +65,9 @@ O status de implementação não representa aprovação nos testes.
 | RF12 | O sistema deve apresentar um jardim virtual com uma planta por hábito, exibindo brotos para hábitos pendentes e flores para hábitos concluídos, limitado a 12 plantas visíveis. | Média | I |
 | RF13 | O sistema deve apresentar uma saudação de acordo com o horário atual. | Baixa | I |
 | RF14 | O sistema deve permitir a navegação entre Meu dia, Hábitos, Metas e Diário. | Alta | I |
-| RF15 | O sistema deve apresentar uma frase motivacional diferente a cada dia. | Baixa | P |
-| RF16 | O sistema deve apresentar um resumo semanal de progresso. | Baixa | P |
-| RF17 | O sistema deve apresentar uma retrospectiva semanal relacionando energia, humor e hábitos concluídos. | Baixa | P |
+| RF15 | O sistema deve apresentar uma frase motivacional diferente a cada dia. | Baixa | F |
+| RF16 | O sistema deve apresentar um resumo semanal de progresso. | Baixa | F |
+| RF17 | O sistema deve apresentar uma retrospectiva semanal relacionando energia, humor e hábitos concluídos. | Baixa | F |
 | RF18 | O sistema deve apresentar a quantidade e o percentual de hábitos concluídos no dia. | Alta | I |
 | RF19 | O sistema deve apresentar a quantidade e o percentual de metas concluídas. | Média | I |
 | RF20 | O sistema deve listar os registros do diário em ordem cronológica decrescente. | Média | I |
@@ -140,7 +141,7 @@ A matriz relaciona os requisitos funcionais às regras de negócio e aos princip
 | RF19 | RN22 | dados.js, metas.js |
 | RF20 | RN17 | dados.js, diario.js |
 
-Os requisitos RF15, RF16 e RF17 permanecem planejados e não fazem parte da implementação atual.
+Os requisitos RF15, RF16 e RF17 foram retirados do escopo desta entrega por decisão de projeto, priorizando a qualidade e a validação das funcionalidades existentes.
 
 A rastreabilidade com os casos de teste será registrada no plano de testes.
 
@@ -163,6 +164,9 @@ A rastreabilidade com os casos de teste será registrada no plano de testes.
 - Notificações.
 - Registro de ciclo menstrual.
 - Vínculo automático entre hábitos e metas.
+- Frase motivacional diária.
+- Resumo semanal de progresso.
+- Retrospectiva semanal.
 
 ## 9. Validação dos requisitos
 
@@ -188,6 +192,7 @@ Os resultados obtidos, defeitos encontrados e evidências deverão ser registrad
 | 2.0 | Introdução da adaptação à energia, armazenamento local e regras de negócio. |
 | 2.1 | Inclusão dos requisitos de metas, diário, jardim, saudação e navegação. |
 | 2.2 | Atualização do jardim por hábito, andamento das metas, critérios de aceitação, rastreabilidade, restrições e confiabilidade do armazenamento. |
+| 2.3 | Consolidação do escopo final da entrega, com a retirada dos requisitos RF15, RF16 e RF17. |
 
 ## 11. Definições e abreviações
 
