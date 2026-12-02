@@ -35,7 +35,7 @@ Funcionalidades contempladas:
 
 Fora do escopo:
 
-- RF15, RF16 e RF17, ainda planejados.
+- RF15, RF16 e RF17, retirados do escopo desta entrega.
 - Autenticação de usuários.
 - Sincronização entre dispositivos.
 - Banco de dados externo.

@@ -52,7 +52,7 @@ function listarConcluidosDeHoje() {
 function salvarConcluidosDeHoje(registrosDeHoje) {
   const registros = listarRegistros();
   registros[dataDeHoje()] = registrosDeHoje;
-  armazenamento.salvar('registros', registros);
+  return armazenamento.salvar('registros', registros);
 }
 
 // ---------- Energia ----------
@@ -180,6 +180,7 @@ function excluirHabito(id) {
   armazenamento.salvar('registros', registros);
 }
 
+
 function alternarConclusao(id) {
   const concluidos = listarConcluidosDeHoje();
 
@@ -188,20 +189,29 @@ function alternarConclusao(id) {
   });
 
   if (jaConcluido) {
-    salvarConcluidosDeHoje(concluidos.filter(function (registro) {
-      return registro.id !== id;
-    }));
-    return;
+    return salvarConcluidosDeHoje(
+      concluidos.filter(function (registro) {
+        return registro.id !== id;
+      })
+    );
   }
 
   const habito = listarHabitos().find(function (item) {
     return item.id === id;
-  }) || { versaoMinima: '' };
+  });
 
-  // RN04: concluir a versão mínima conta como hábito concluído.
-  const versao = usarVersaoMinima(habito) ? 'mínima' : 'completa';
+  if (!habito) {
+    return false;
+  }
 
-  salvarConcluidosDeHoje(concluidos.concat({ id: id, versao: versao }));
+  // RN04: a versão mínima também conta como conclusão.
+  const versao = usarVersaoMinima(habito)
+    ? 'mínima'
+    : 'completa';
+
+  return salvarConcluidosDeHoje(
+    concluidos.concat({ id: id, versao: versao })
+  );
 }
 
 // ---------- Cálculos ----------
@@ -361,23 +371,29 @@ function editarMeta(id, titulo, descricao, dataAlvo, andamento) {
     andamento: Number(andamentoFinal)
   };
 
-  armazenamento.salvar('metas', metas);
+ if (!armazenamento.salvar('metas', metas)) {
+  return 'Não foi possível salvar a meta. Tente novamente.';
+}
 
-  return '';
+return '';
 }
 
 function excluirMeta(id) {
-  armazenamento.salvar('metas', listarMetas().filter(function (meta) {
+  const metas = listarMetas().filter(function (meta) {
     return meta.id !== id;
-  }));
+  });
+
+  return armazenamento.salvar('metas', metas);
 }
 
 function alternarMetaConcluida(id) {
   const metas = listarMetas().map(function (meta) {
-    return meta.id === id ? { ...meta, concluida: !meta.concluida } : meta;
+    return meta.id === id
+      ? { ...meta, concluida: !meta.concluida }
+      : meta;
   });
 
-  armazenamento.salvar('metas', metas);
+  return armazenamento.salvar('metas', metas);
 }
 
 // RN18: meta concluída mostra 100%; as outras mostram o andamento informado
@@ -509,13 +525,15 @@ function editarEntradaDeDiario(id, data, humor, texto) {
     texto: texto.trim()
   };
 
-  armazenamento.salvar('diario', entradas);
+  if (!armazenamento.salvar('diario', entradas)) {
+  return 'Não foi possível salvar o registro.';
+}
 
-  return '';
+return '';
 }
 
 function excluirEntradaDeDiario(id) {
-  armazenamento.salvar('diario', listarDiario().filter(function (entrada) {
+  return armazenamento.salvar('diario', listarDiario().filter(function (entrada) {
     return entrada.id !== id;
   }));
 }

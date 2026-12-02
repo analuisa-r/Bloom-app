@@ -46,10 +46,21 @@ function desenharChecklistDeHoje(lista, opcoes) {
     caixa.id = 'habito-hoje-' + indice;
     caixa.checked = Boolean(registro);
 
-    caixa.addEventListener('change', function () {
-      alternarConclusao(habito.id);
-      configuracao.aoMudar();
-    });
+   
+caixa.addEventListener('change', function () {
+  if (!alternarConclusao(habito.id)) {
+    caixa.checked = Boolean(registro);
+
+    mostrarMensagem(
+      'Não foi possível atualizar o hábito. Tente novamente.',
+      'erro'
+    );
+
+    return;
+  }
+
+  configuracao.aoMudar();
+});
 
     const texto = document.createElement('label');
     texto.className = 'item-habito-texto';
@@ -104,4 +115,4 @@ function desenharChecklistDeHoje(lista, opcoes) {
 
     lista.appendChild(item);
   });
-}
+} 

@@ -97,12 +97,16 @@ function criarBarraDeAndamento(meta) {
   return linha;
 }
 
+
 function excluirComConfirmacao(meta) {
   if (!confirm('Excluir a meta "' + meta.titulo + '"?')) {
     return;
   }
 
-  excluirMeta(meta.id);
+  if (!excluirMeta(meta.id)) {
+    mostrarMensagem('Não foi possível excluir a meta.', 'erro');
+    return;
+  }
 
   if (idEmEdicao === meta.id) {
     prepararFormularioParaCriar();
@@ -111,6 +115,7 @@ function excluirComConfirmacao(meta) {
   mostrarMensagem('Meta excluída.', 'sucesso');
   desenharTudo();
 }
+
 
 function desenharLista() {
   const metas = listarMetas();
@@ -131,9 +136,19 @@ function desenharLista() {
     caixa.checked = meta.concluida;
 
     caixa.addEventListener('change', function () {
-      alternarMetaConcluida(meta.id);
-      desenharTudo();
-    });
+  if (!alternarMetaConcluida(meta.id)) {
+    caixa.checked = meta.concluida;
+
+    mostrarMensagem(
+      'Não foi possível atualizar a meta. Tente novamente.',
+      'erro'
+    );
+
+    return;
+  }
+
+  desenharTudo();
+});
 
     const texto = document.createElement('div');
     texto.className = 'item-habito-texto';

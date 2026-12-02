@@ -83,7 +83,10 @@ function excluirComConfirmacao(entrada) {
     return;
   }
 
-  excluirEntradaDeDiario(entrada.id);
+  if (!excluirEntradaDeDiario(entrada.id)) {
+  mostrarMensagem('Não foi possível excluir o registro.', 'erro');
+  return;
+}
 
   if (idEmEdicao === entrada.id) {
     prepararFormularioParaCriar();
