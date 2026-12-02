@@ -85,3 +85,29 @@ para refletir a regra de negócio atual.
 
 Novos defeitos deverão ser registrados conforme forem
 identificados durante a execução dos testes.
+
+## 5. Atualização final — 01/12/2026
+
+Foram realizadas correções relacionadas ao tratamento
+dos retornos das operações de armazenamento.
+
+As funcionalidades principais foram submetidas a testes
+manuais no ambiente publicado.
+
+### BUG-001
+
+- Situação: Correções parciais aplicadas.
+- Funcionamento normal: Validado nos cenários executados.
+- Simulação de falha de armazenamento: Pendente.
+- Limitação: A exclusão de hábitos envolve múltiplas
+  operações de armazenamento.
+
+### BUG-002
+
+- Situação: Documentação corrigida.
+- Validação parcial: Jardim apresentado com uma flor
+  para um hábito concluído e progresso de 100%.
+- Evidência: [Jardim virtual](evidencias/05-jardim-100-porcento.png).
+
+Os cenários não executados permanecem registrados como
+pendentes, sem atribuição de resultados fictícios.

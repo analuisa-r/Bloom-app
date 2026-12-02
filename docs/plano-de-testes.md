@@ -403,3 +403,126 @@ Os defeitos estão documentados em registro-de-defeitos.md.
 
 Os resultados de execução deverão ser atualizados
 na tabela geral e nos casos detalhados correspondentes.
+
+
+## 14. Evidências da execução dos testes
+
+- Data da execução: 01/12/2026.
+- Navegador: Google Chrome.
+- Sistema operacional: Windows.
+- Ambiente: GitHub Pages.
+- Modalidade: Testes manuais em janela anônima.
+- Responsável: Desenvolvedora do projeto.
+
+### 14.1 Resultados observados
+
+| Caso | Resultado observado | Situação | Evidência |
+|---|---|---|---|
+| CT02 | Nome com uma letra rejeitado e mensagem de validação exibida. | Pass | [Visualizar](evidencias/CT02-nome-invalido.png) |
+| CT10 | Hábito cadastrado e apresentado na categoria Estudos. | Pass | [Visualizar](evidencias/03-CT10-habito-cadastrado.png) |
+| CT26 | Dados presentes no armazenamento local. | Evidência parcial | [Visualizar](evidencias/08-localstorage.png) |
+| CT27 | Energia baixa selecionada. | Evidência parcial | [Visualizar](evidencias/04-CT27-energia-baixa.png) |
+| CT44 | Meta concluída e indicador atualizado para 100%. | Pass | [Visualizar](evidencias/06-CT44-meta-concluida.png) |
+| CT52 | Registro apresentado com data, humor e texto. | Pass | [Visualizar](evidencias/07-CT52-diario.png) |
+| CT68 | Interface adaptada à largura de 360 pixels. | Evidência parcial | [Visualizar](evidencias/09-CT68-responsividade-360px.png) |
+| RF12 e RF18 | Jardim florido e progresso de 100% com um hábito concluído. | Cenário complementar aprovado | [Visualizar](evidencias/05-jardim-100-porcento.png) |
+
+### 14.2 Considerações sobre a execução
+
+As evidências foram coletadas durante a execução manual
+da aplicação publicada no GitHub Pages.
+
+Foram priorizados cenários relacionados às principais
+funcionalidades e regras de negócio do Bloom.
+
+As capturas de tela são representativas e não substituem
+a execução individual de todos os casos de teste.
+
+Os casos não executados permanecem pendentes de validação.
+
+## 15. Relatório final de execução dos testes
+
+### 15.1 Identificação
+
+- Projeto: Bloom — Floresça no seu ritmo.
+- Data de execução: 01/12/2026.
+- Tipo de execução: Manual.
+- Ambiente: GitHub Pages.
+- Navegador: Google Chrome.
+- Sistema operacional: Windows.
+
+### 15.2 Resultados dos testes prioritários
+
+| ID | Cenário validado | Resultado obtido | Status |
+|---|---|---|---|
+| CT02 | Nome com uma letra | Nome rejeitado | Pass |
+| CT03 | Nome com duas letras | Nome aceito | Pass |
+| CT04 | Nome vazio | Cadastro impedido | Pass |
+| CT10 | Cadastro de hábito | Hábito cadastrado | Pass |
+| CT11 | Nome de hábito inválido | Cadastro impedido | Pass |
+| CT15 | Hábito sem versão mínima | Cadastro realizado | Pass |
+| CT17 | Desmarcação de hábito | Hábito voltou a pendente | Pass |
+| CT18 | Edição de hábito | Dados atualizados | Pass |
+| CT21 | Exclusão confirmada | Hábito removido | Pass |
+| CT22 | Exclusão cancelada | Hábito mantido | Pass |
+| CT24 | Constância após conclusão | Constância de 3% | Pass |
+| CT25 | Constância após desmarcação | Constância de 0% | Pass |
+| CT26 | Persistência de hábitos | Dados preservados | Pass |
+| CT27 | Energia baixa | Versão mínima apresentada | Pass |
+| CT32 | Alteração de energia após conclusão | Versão concluída preservada | Pass |
+| CT34 | Progresso parcial | 33% de conclusão | Pass |
+| CT35 | Progresso parcial | 67% de conclusão | Pass |
+| CT36 | Progresso completo | 100% de conclusão | Pass |
+| CT38 | Cadastro de meta | Meta cadastrada | Pass |
+| CT39 | Título inválido | Cadastro impedido | Pass |
+| CT44 | Conclusão de meta | Meta concluída | Pass |
+| CT45 | Reabertura de meta | Meta voltou a em andamento | Pass |
+| CT46 | Edição de meta | Dados atualizados | Pass |
+| CT49 | Confirmação e cancelamento de exclusão | Comportamento esperado | Pass |
+| CT51 | Persistência de metas | Dados preservados | Pass |
+| CT52 | Cadastro no diário | Registro apresentado | Pass |
+| CT53 | Ausência de humor | Cadastro impedido | Pass |
+| CT54 | Ausência de texto | Cadastro impedido | Pass |
+| CT60 | Edição de registro | Dados atualizados | Pass |
+| CT63 | Confirmação e cancelamento de exclusão | Comportamento esperado | Pass |
+| CT64 | Persistência do diário | Dados preservados | Pass |
+| CT66 | Navegação entre módulos | Navegação realizada corretamente | Pass |
+| CT68 | Responsividade | Interface adaptada às larguras testadas | Pass |
+| CT69 | Navegação por teclado | Elementos acessíveis pelo teclado | Pass |
+
+### 15.3 Indicadores de execução
+
+- Total de casos planejados: 73.
+- Casos executados: 34.
+- Casos aprovados: 34.
+- Casos reprovados: 0.
+- Casos pendentes: 39.
+- Taxa de aprovação dos casos executados: 100%.
+- Percentual de execução do plano: 46,58%.
+
+### 15.4 Limitações da validação
+
+A execução priorizou as funcionalidades principais,
+as regras de negócio e os cenários de maior relevância
+para a entrega acadêmica.
+
+Os testes não executados permanecem pendentes,
+incluindo os testes específicos de caixa branca
+e a simulação de falhas de armazenamento.
+
+A aprovação dos casos executados não representa
+a ausência absoluta de defeitos na aplicação.
+
+### 15.5 Conclusão
+
+Os testes prioritários apresentaram resultados
+compatíveis com os comportamentos esperados.
+
+Foram validados os principais fluxos de cadastro,
+edição, exclusão, conclusão, persistência,
+adaptação à energia diária, progresso,
+navegação e responsividade.
+
+A aplicação apresentou funcionamento satisfatório
+nos cenários executados, estando apta à entrega
+acadêmica dentro do escopo validado.
