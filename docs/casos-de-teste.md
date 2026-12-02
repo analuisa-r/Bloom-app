@@ -1,6 +1,17 @@
 
 # Casos de Teste — Bloom
 
+## Controle dos resultados
+
+Os registros individuais representam a especificação
+original dos casos de teste.
+
+Os resultados oficiais e atualizados da execução
+estão consolidados na seção 15 do
+[Plano de Testes](plano-de-testes.md).
+
+Os status anteriores devem ser interpretados
+conforme o relatório consolidado.
 ## CT01 — Identificação com nome válido
 
 - Módulo: Meu dia

@@ -314,9 +314,20 @@ Pedir a 3 pessoas que, sem ajuda, executem: (1) informar o nome, (2) registrar a
 | RNF01, RNF08, RNF09 | CT68 a CT70 |
 | RNF03, RN11 | CT08, CT26, CT51, CT64 |
 
+
 ## 11. Execução
-Registrar a data de cada rodada e quem executou.
-- Rodada 1: ____ / ____ / 2026 — Ana Luísa
+
+- Data: 01/12/2026.
+- Responsável: Ana Luísa.
+- Ambiente: GitHub Pages.
+- Casos catalogados: 74.
+- Casos executados: 48.
+- Casos aprovados: 48.
+- Casos reprovados: 0.
+- Casos complementares pendentes: 26.
+
+Os resultados oficiais estão consolidados na seção 15.
+As evidências estão disponíveis nas seções 14 e 15.5.
 
 ## 12. Modelagem da massa de dados
 
@@ -396,7 +407,7 @@ conforme RN04.
 | RF11, RN10, RN16 | CT52 | — |
 | RNF01, UI06 | CT68 | — |
 | RNF11 | CT73 | BUG-001 |
-
+| RF09, RN18 | CT74 | — |
 Os casos detalhados estão disponíveis em casos-de-teste.md.
 
 Os defeitos estão documentados em registro-de-defeitos.md.
@@ -490,39 +501,106 @@ Os casos não executados permanecem pendentes de validação.
 | CT68 | Responsividade | Interface adaptada às larguras testadas | Pass |
 | CT69 | Navegação por teclado | Elementos acessíveis pelo teclado | Pass |
 
+| CT01 | Cadastro de nome válido | Nome aceito | Pass |
+| CT12 | Nome de hábito com dois caracteres | Cadastro aceito | Pass |
+| CT16 | Conclusão de hábito | Progresso atualizado | Pass |
+| CT28 | Energia baixa sem versão mínima | Versão completa apresentada | Pass |
+| CT29 | Energia média | Versão completa apresentada | Pass |
+| CT30 | Energia alta | Versão completa apresentada | Pass |
+| CT33 | Limite de 12 hábitos | 12 plantas apresentadas | Pass |
+| CT40 | Título de meta com dois caracteres | Cadastro aceito | Pass |
+| CT42 | Data-alvo anterior à atual | Cadastro impedido | Pass |
+| CT43 | Data-alvo igual à atual | Cadastro aceito | Pass |
+| CT71 | Jardim com 13 hábitos | 12 plantas e indicador +1 | Pass |
+| CT72 | Caminhos condicionais da versão mínima | Quatro combinações aprovadas | Pass |
+| CT73 | Simulação de falha de armazenamento | Três verificações aprovadas | Pass |
+| CT74 | Andamento das metas | Percentuais de 25% e 75% preservados | Pass |
+
+
 ### 15.3 Indicadores de execução
 
-- Total de casos planejados: 73.
-- Casos executados: 34.
-- Casos aprovados: 34.
+- Total de casos catalogados: 74.
+- Suíte executada nesta entrega: 48.
+- Casos aprovados: 48.
 - Casos reprovados: 0.
-- Casos pendentes: 39.
-- Taxa de aprovação dos casos executados: 100%.
-- Percentual de execução do plano: 46,58%.
+- Casos complementares pendentes: 26.
+- Taxa de aprovação dos executados: 100%.
+- Percentual de execução do catálogo: 64,86%.
 
-### 15.4 Limitações da validação
+### 15.4 Estratégia de priorização
 
-A execução priorizou as funcionalidades principais,
-as regras de negócio e os cenários de maior relevância
-para a entrega acadêmica.
+A suíte executada foi consolidada após duas rodadas
+de testes, considerando os principais fluxos,
+as regras de negócio e os riscos da aplicação.
 
-Os testes não executados permanecem pendentes,
-incluindo os testes específicos de caixa branca
-e a simulação de falhas de armazenamento.
+Os demais casos permanecem catalogados para
+ampliação futura da cobertura.
 
-A aprovação dos casos executados não representa
-a ausência absoluta de defeitos na aplicação.
+Foram exercitadas técnicas de particionamento de
+equivalência, análise de valor-limite, tabela de
+decisão, caixa preta, caixa branca e caixa cinza.
 
-### 15.5 Conclusão
+### 15.5 Evidências complementares
 
-Os testes prioritários apresentaram resultados
-compatíveis com os comportamentos esperados.
+| Caso | Evidência |
+|---|---|
+| CT72 | [Teste de caixa branca](evidencias/CT72-caixa-branca.png) |
+| CT73 | [Simulação de falha](evidencias/CT73-falha-armazenamento.png) |
 
-Foram validados os principais fluxos de cadastro,
-edição, exclusão, conclusão, persistência,
-adaptação à energia diária, progresso,
-navegação e responsividade.
+### 15.6 Limitações
 
-A aplicação apresentou funcionamento satisfatório
-nos cenários executados, estando apta à entrega
-acadêmica dentro do escopo validado.
+A aprovação dos casos executados não garante
+a ausência absoluta de defeitos.
+
+As capturas de tela são representativas dos testes.
+
+O tratamento de falhas de armazenamento foi
+validado na função de salvamento e no cadastro
+de hábitos, sem abranger todas as operações.
+
+### 15.7 Conclusão
+
+A aplicação apresentou resultados satisfatórios
+nos 48 casos executados, incluindo validações
+funcionais, não funcionais e estruturais.
+
+O Bloom encontra-se apto à entrega acadêmica
+dentro do escopo efetivamente validado.
+
+
+---
+
+## CT74 — Validação do andamento das metas
+
+- Módulo: Metas.
+- Requisitos: RF09, RN18.
+- Tipo: Funcional.
+- Abordagem: Black-Box.
+- Técnica: Particionamento de equivalência.
+- Prioridade: Alta.
+
+### Pré-condições
+
+- Aplicação disponível.
+- Armazenamento local disponível.
+
+### Passos
+
+1. Acessar a página Metas.
+2. Cadastrar uma meta com andamento de 25%.
+3. Verificar o percentual apresentado.
+4. Editar o andamento para 75%.
+5. Recarregar a página.
+6. Verificar a persistência do percentual.
+
+### Resultado esperado
+
+Os percentuais são apresentados corretamente
+e permanecem após recarregar a página.
+
+### Registro de execução
+
+- Resultado obtido: Conforme o esperado.
+- Status: Pass.
+- Data: 01/12/2026.
+- Defeito relacionado: Nenhum identificado.

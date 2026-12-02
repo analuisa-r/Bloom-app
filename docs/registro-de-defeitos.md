@@ -111,3 +111,29 @@ manuais no ambiente publicado.
 
 Os cenários não executados permanecem registrados como
 pendentes, sem atribuição de resultados fictícios.
+
+## 6. Retestes e validação complementar
+
+Data: 01/12/2026.
+
+### BUG-001
+
+- Reteste: CT73.
+- Resultado: Pass.
+- Gravação normal: aprovada.
+- Tratamento da exceção simulada: aprovado.
+- Tratamento da falha no cadastro: aprovado.
+- Situação: correção confirmada no fluxo testado.
+- Limitação: demais operações não submetidas
+  à simulação de falha.
+- Evidência: [CT73](evidencias/CT73-falha-armazenamento.png).
+
+### BUG-002
+
+- Retestes: CT33, CT34, CT35, CT36 e CT71.
+- Resultado: Pass.
+- Situação: documentação corrigida e regra
+  de limite de plantas validada nos cenários executados.
+
+Esta seção atualiza as situações registradas
+nas seções anteriores.
